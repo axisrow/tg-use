@@ -23,17 +23,32 @@ browser-use умеет работать двумя способами, и раз
 
 ## Установка
 
-Из клона:
+Нужен Python ≥3.11. Из PyPI установи CLI в отдельное окружение одной командой:
+`uv tool install tg-use` или `pipx install tg-use`. Проверь `tg-use --help` —
+в списке должна быть команда `open-browser`. В примерах ниже замени
+`python3 tg-use.py` на `tg-use`. Команда `tg-use skill-install` ставит скилл агенту.
+
+Для работы из клона создай окружение в корне репозитория:
 
 ```sh
-pip3 install -r requirements.txt          # в прокси-окружении: env -u ALL_PROXY -u all_proxy pip3 ...
-python3 -m playwright install chromium
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
 browser-use skill install                 # подключить браузер к харнесу
 ```
 
-Из PyPI (Python ≥3.11): `pipx install tg-use` — те же команды без `python3 tg-use.py`:
-`tg-use login`, `tg-use open <@bot>`, `tg-use state`, …; `tg-use skill-install`
-ставит скилл агенту (команды в нём переписываются на `tg-use`).
+При установке `tg-use` через uv tool или pipx команда `browser-use` остаётся
+внутри окружения. Для отдельного скилла браузера установи её в PATH через
+`uv tool install browser-use==0.13.14` или `pipx install browser-use==0.13.14`,
+затем выполни `browser-use skill install --no-install`.
+
+При `login` и `open-browser` библиотека browser-use ищет локальный Chrome или Chromium.
+
+- На macOS установи обычный Google Chrome в `/Applications/Google Chrome.app`.
+  В кеше Playwright browser-use 0.13.14 ищет `Chromium.app` и пропускает
+  `Google Chrome for Testing.app`.
+- На Linux, если браузера нет, выполни `uvx playwright install chromium`
+  или `pipx run playwright install chromium`.
 
 ## Логин
 
