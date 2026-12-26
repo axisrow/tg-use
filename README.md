@@ -37,10 +37,18 @@ python3 -m pip install -r requirements.txt
 browser-use skill install                 # подключить браузер к харнесу
 ```
 
-При `login` и `open-browser` библиотека browser-use ищет установленный Chrome
-или Chromium, включая кеш Playwright. Если браузера нет, заранее выполни
-`uvx playwright install chromium` или `pipx run playwright install chromium`.
-Ставить Playwright в системный Python не нужно.
+При установке `tg-use` через uv tool или pipx команда `browser-use` остаётся
+внутри окружения. Для отдельного скилла браузера установи её в PATH через
+`uv tool install browser-use==0.13.14` или `pipx install browser-use==0.13.14`,
+затем выполни `browser-use skill install --no-install`.
+
+При `login` и `open-browser` библиотека browser-use ищет локальный Chrome или Chromium.
+
+- На macOS установи обычный Google Chrome в `/Applications/Google Chrome.app`.
+  В кеше Playwright browser-use 0.13.14 ищет `Chromium.app` и пропускает
+  `Google Chrome for Testing.app`.
+- На Linux, если браузера нет, выполни `uvx playwright install chromium`
+  или `pipx run playwright install chromium`.
 
 ## Логин
 

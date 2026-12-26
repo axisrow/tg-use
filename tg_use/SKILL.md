@@ -6,10 +6,14 @@ description: Снятие структуры меню Telegram-ботов и п�
 # tg-use: малый обход бота и сценарий
 
 Установи CLI изолированно через `uv tool install tg-use` или `pipx install tg-use`.
-При запуске browser-use ищет локальный Chrome или Chromium. Если их нет,
-выполни `uvx playwright install chromium` или `pipx run playwright install chromium`.
-Браузерная механика — в скилле `browser-use` (`browser-use skill install`); этот
-скилл — только профильный нюанс и процедура. В CLI нет модели: решения принимаешь
+На macOS установи обычный Google Chrome в `/Applications/Google Chrome.app`.
+На Linux без Chrome или Chromium выполни `uvx playwright install chromium`
+или `pipx run playwright install chromium`.
+
+Для отдельного скилла браузера нужна команда `browser-use` в PATH. Установи её
+через `uv tool install browser-use==0.13.14` или `pipx install browser-use==0.13.14`,
+затем выполни `browser-use skill install --no-install`.
+В CLI нет модели: решения принимаешь
 ты, `tg-use` — только руки (login/open-browser/open/state/click/save/test/send-file).
 
 ## Подготовка
