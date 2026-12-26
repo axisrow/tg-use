@@ -5,7 +5,9 @@ description: Снятие структуры меню Telegram-ботов и п�
 
 # tg-use: малый обход бота и сценарий
 
-CLI ставится один раз: `pip3 install tg-use` и `python3 -m playwright install chromium`.
+Установи CLI изолированно через `uv tool install tg-use` или `pipx install tg-use`.
+При запуске browser-use ищет локальный Chrome или Chromium. Если их нет,
+выполни `uvx playwright install chromium` или `pipx run playwright install chromium`.
 Браузерная механика — в скилле `browser-use` (`browser-use skill install`); этот
 скилл — только профильный нюанс и процедура. В CLI нет модели: решения принимаешь
 ты, `tg-use` — только руки (login/open-browser/open/state/click/save/test/send-file).

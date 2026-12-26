@@ -41,8 +41,10 @@ headless/мультиаккаунты, всё «на будущее».
 ## Команды
 
 ```sh
-pip3 install -r requirements.txt      # в прокси-окружении: env -u ALL_PROXY -u all_proxy pip3 ...
-python3 -m playwright install chromium
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+uvx playwright install chromium       # если нет Chrome или Chromium
 browser-use skill install             # подключить браузер к харнесу
 
 python3 test_skeleton.py              # check_expect, state_key/reaction_key, запрет LLM-строк (offline)

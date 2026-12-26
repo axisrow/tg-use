@@ -23,17 +23,24 @@ browser-use умеет работать двумя способами, и раз
 
 ## Установка
 
-Из клона:
+Нужен Python ≥3.11. Из PyPI установи CLI в отдельное окружение одной командой:
+`uv tool install tg-use` или `pipx install tg-use`. Проверь `tg-use --help` —
+в списке должна быть команда `open-browser`. В примерах ниже замени
+`python3 tg-use.py` на `tg-use`. Команда `tg-use skill-install` ставит скилл агенту.
+
+Для работы из клона создай окружение в корне репозитория:
 
 ```sh
-pip3 install -r requirements.txt          # в прокси-окружении: env -u ALL_PROXY -u all_proxy pip3 ...
-python3 -m playwright install chromium
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
 browser-use skill install                 # подключить браузер к харнесу
 ```
 
-Из PyPI (Python ≥3.11): `pipx install tg-use` — те же команды без `python3 tg-use.py`:
-`tg-use login`, `tg-use open <@bot>`, `tg-use state`, …; `tg-use skill-install`
-ставит скилл агенту (команды в нём переписываются на `tg-use`).
+При `login` и `open-browser` библиотека browser-use ищет установленный Chrome
+или Chromium, включая кеш Playwright. Если браузера нет, заранее выполни
+`uvx playwright install chromium` или `pipx run playwright install chromium`.
+Ставить Playwright в системный Python не нужно.
 
 ## Логин
 
